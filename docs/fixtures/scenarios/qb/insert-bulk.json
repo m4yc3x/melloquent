@@ -1,0 +1,22 @@
+{
+  "id": "qb.insert.bulk",
+  "silo": "03-query-builder",
+  "description": "Bulk insert with ragged rows; missing keys become null bindings; column ordering is alphabetical",
+  "input": {
+    "operations": [
+      { "op": "from", "args": ["users"] },
+      {
+        "op": "_insert",
+        "rows": [{ "name": "a", "email": "a@x.io" }, { "name": "b" }]
+      }
+    ]
+  },
+  "expect": {
+    "sql": {
+      "sqlite": "insert into \"users\" (\"email\", \"name\") values (?, ?), (?, ?)",
+      "postgres": "insert into \"users\" (\"email\", \"name\") values ($1, $2), ($3, $4)",
+      "mysql": "insert into `users` (`email`, `name`) values (?, ?), (?, ?)"
+    },
+    "bindings": ["a@x.io", "a", null, "b"]
+  }
+}

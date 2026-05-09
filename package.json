@@ -1,0 +1,44 @@
+{
+  "name": "melloquent",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Eloquent-style ActiveRecord ORM for Node 24 / TypeScript",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "build": "tsc --build",
+    "build:clean": "tsc --build --clean",
+    "typecheck": "tsc --build",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test --experimental-strip-types --no-warnings packages/*/tests/**/*.test.ts",
+    "test:unit": "node --test --experimental-strip-types --no-warnings packages/*/tests/unit/**/*.test.ts",
+    "test:integration": "node --test --experimental-strip-types --no-warnings packages/*/tests/integration/**/*.test.ts",
+    "test:conformance": "node --test --experimental-strip-types --no-warnings packages/core/tests/conformance.ts",
+    "docs:check": "node --experimental-strip-types --no-warnings scripts/docsCheck.ts",
+    "changeset": "changeset",
+    "release": "pnpm -r build && changeset publish",
+    "preinstall": "npx only-allow pnpm"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.27.10",
+    "@types/node": "^24.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.20.0",
+    "@typescript-eslint/parser": "^8.20.0",
+    "eslint": "^9.18.0",
+    "eslint-plugin-import-x": "^4.6.1",
+    "eslint-plugin-n": "^17.15.1",
+    "eslint-plugin-promise": "^7.2.1",
+    "eslint-plugin-unicorn": "^56.0.1",
+    "lefthook": "^1.10.1",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.20.0"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "qb.limit.offset",
+  "silo": "03-query-builder",
+  "description": "orderBy x2 + limit + offset compose in clause order",
+  "input": {
+    "operations": [
+      { "op": "from", "args": ["users"] },
+      { "op": "orderBy", "args": ["created_at", "desc"] },
+      { "op": "orderBy", "args": ["name"] },
+      { "op": "limit", "args": [10] },
+      { "op": "offset", "args": [20] }
+    ]
+  },
+  "expect": {
+    "sql": {
+      "sqlite": "select * from \"users\" order by \"created_at\" desc, \"name\" asc limit 10 offset 20",
+      "postgres": "select * from \"users\" order by \"created_at\" desc, \"name\" asc limit 10 offset 20",
+      "mysql": "select * from `users` order by `created_at` desc, `name` asc limit 10 offset 20"
+    },
+    "bindings": []
+  }
+}

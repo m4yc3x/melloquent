@@ -1,0 +1,52 @@
+{
+  "name": "@melloquent/core",
+  "version": "0.0.1",
+  "description": "Core ORM, query builder, schema builder, and migration runner for melloquent. Driver-agnostic.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./drivers": {
+      "types": "./dist/drivers/index.d.ts",
+      "import": "./dist/drivers/index.js"
+    },
+    "./grammar": {
+      "types": "./dist/grammar/index.d.ts",
+      "import": "./dist/grammar/index.js"
+    },
+    "./query": {
+      "types": "./dist/query/index.d.ts",
+      "import": "./dist/query/index.js"
+    },
+    "./connection": {
+      "types": "./dist/connection/index.d.ts",
+      "import": "./dist/connection/index.js"
+    },
+    "./eloquent": {
+      "types": "./dist/eloquent/index.d.ts",
+      "import": "./dist/eloquent/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc --build",
+    "clean": "tsc --build --clean",
+    "test": "node --test --experimental-strip-types --no-warnings tests/**/*.test.ts"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "blog-sqlite-example",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node --experimental-strip-types --no-warnings src/main.ts"
+  },
+  "dependencies": {
+    "@melloquent/core": "workspace:*",
+    "@melloquent/sqlite": "workspace:*"
+  }
+}

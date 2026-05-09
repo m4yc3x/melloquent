@@ -1,0 +1,19 @@
+{
+  "id": "qb.where.in_empty",
+  "silo": "03-query-builder",
+  "description": "whereIn with an empty array compiles to a tautological false (yields zero rows safely)",
+  "input": {
+    "operations": [
+      { "op": "from", "args": ["users"] },
+      { "op": "whereIn", "args": ["id", []] }
+    ]
+  },
+  "expect": {
+    "sql": {
+      "sqlite": "select * from \"users\" where 0 = 1",
+      "postgres": "select * from \"users\" where 0 = 1",
+      "mysql": "select * from `users` where 0 = 1"
+    },
+    "bindings": []
+  }
+}

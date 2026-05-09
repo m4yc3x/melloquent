@@ -1,0 +1,17 @@
+pre-commit:
+  parallel: true
+  commands:
+    typecheck:
+      glob: '**/*.ts'
+      run: pnpm typecheck
+    lint:
+      glob: '**/*.{ts,js,mjs,cjs}'
+      run: pnpm exec eslint {staged_files}
+    format:
+      glob: '**/*.{ts,js,mjs,cjs,json,md,yml,yaml}'
+      run: pnpm exec prettier --check {staged_files}
+
+pre-push:
+  commands:
+    test:
+      run: pnpm test

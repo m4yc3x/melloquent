@@ -1,0 +1,19 @@
+{
+  "id": "qb.where.basic",
+  "silo": "03-query-builder",
+  "description": "where(col, op, value) generates parameterized SQL across dialects",
+  "input": {
+    "operations": [
+      { "op": "from", "args": ["users"] },
+      { "op": "where", "args": ["id", "=", 1] }
+    ]
+  },
+  "expect": {
+    "sql": {
+      "sqlite": "select * from \"users\" where \"id\" = ?",
+      "postgres": "select * from \"users\" where \"id\" = $1",
+      "mysql": "select * from `users` where `id` = ?"
+    },
+    "bindings": [1]
+  }
+}

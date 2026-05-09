@@ -1,0 +1,64 @@
+name: Feature request
+description: Suggest a new capability or improvement.
+title: '[feat] '
+labels: ['enhancement', 'needs triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before opening a feature request, please check the
+        [roadmap in the README](../../README.md) — many capabilities are
+        already scheduled for later phases (Postgres, MySQL, migrations,
+        relationships, eager loading, etc.).
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the use case, not the proposed implementation.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed API or behaviour
+      description: Sketch the public surface — types, method signatures, example usage.
+      render: ts
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other shapes you weighed and why you rejected them.
+
+  - type: textarea
+    id: prior-art
+    attributes:
+      label: Prior art
+      description: How does Eloquent / Drizzle / Prisma / TypeORM solve this? Link if helpful.
+
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Which phase do you think this belongs to?
+      options:
+        - Phase 1 — MVP
+        - Phase 2 — Postgres / MySQL / migrations / basic relations
+        - Phase 3 — Advanced relations, eager loading
+        - Phase 4 — Pagination, scopes, observers, soft deletes
+        - Phase 5+ — Future
+        - Not sure
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I have searched existing issues and discussions.
+          required: true
+        - label: I am willing to help write the silo / fixture / implementation if accepted.

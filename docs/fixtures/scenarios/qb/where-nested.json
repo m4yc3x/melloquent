@@ -1,0 +1,26 @@
+{
+  "id": "qb.where.nested",
+  "silo": "03-query-builder",
+  "description": "Callback-form where introduces a parenthesised group",
+  "input": {
+    "operations": [
+      { "op": "from", "args": ["users"] },
+      { "op": "where", "args": ["active", true] },
+      {
+        "op": "where",
+        "callback": [
+          { "op": "where", "args": ["a", "=", 1] },
+          { "op": "orWhere", "args": ["b", "=", 2] }
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "sql": {
+      "sqlite": "select * from \"users\" where \"active\" = ? and (\"a\" = ? or \"b\" = ?)",
+      "postgres": "select * from \"users\" where \"active\" = $1 and (\"a\" = $2 or \"b\" = $3)",
+      "mysql": "select * from `users` where `active` = ? and (`a` = ? or `b` = ?)"
+    },
+    "bindings": [true, 1, 2]
+  }
+}

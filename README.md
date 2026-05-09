@@ -4,6 +4,8 @@
 > [Eloquent](https://laravel.com/docs/eloquent). Faithful API, strict types,
 > language-agnostic specification docs.
 
+> MELLOQUENT IS IN EARLY DEVELOPMENT, IT IS NOT INTENDED FOR PRODUCTION USE !!!
+
 [![CI](https://img.shields.io/badge/ci-pending-lightgrey)](.github/workflows/ci.yml)
 [![Node 24](https://img.shields.io/badge/node-%E2%89%A524-brightgreen)](.nvmrc)
 [![Status](https://img.shields.io/badge/phase-1%20%E2%80%94%20MVP-orange)](docs/silos/README.md)
